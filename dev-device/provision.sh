@@ -162,7 +162,8 @@ echo "  verifier_verify_adb_installs=$(adb shell 'settings get global verifier_v
 
 echo "== 5. התקנה — ובלי להפעיל את האפליקציה =="
 # 🛑 אסור `am start` לפני סעיף 7. פתיחת Fully לפני ההקצאה הורסת את DeviceOwnerReceiver.
-adb install -r -g "$APK"
+# Android 15+ (MIUI): shell אינו רשאי ל־INSTALL_GRANT_ALL_REQUESTED_PERMISSIONS; הרשאות ריצה דרך app-ops בסעיף 6.
+adb install -r "$APK"
 adb shell "dumpsys package $PKG | grep -o 'notLaunched=[a-z]*'" | tr -d '\r'
 
 echo "== 6. הרשאות מיוחדות (app-ops) =="

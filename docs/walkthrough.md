@@ -1,5 +1,12 @@
 # יומן פיתוח — ניהול קיוסק פולי (kiosk-admin)
 
+## 2026-11-14
+
+### הקצאה בפועל (Redmi / HyperOS 15) — install ואריח קיוסק
+
+- **`provision.sh`:** ‏`adb install -r` בלי `-g` — ב-MIUI 15 ‏`INSTALL_GRANT_ALL_REQUESTED_PERMISSIONS` חסום מ-shell; הרשאות ריצה נשארות ב-app-ops בסעיף 6.
+- **`fully-settings.json`:** אריח „היכנס למצב קיוסק” — ‏`url` ו-`iconUrl` מצביעים ל-`storage/emulated/0/Android/data/.../tools-for-kiosk/` במקום `data/user/0/...` (404 ב-localhost ובאייקון חסר).
+
 ## 2026-10-30 11:59
 
 ### הגדלת מגבלת התהליכים בתבנית ReDroid
