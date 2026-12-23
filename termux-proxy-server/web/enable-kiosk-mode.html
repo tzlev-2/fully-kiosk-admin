@@ -23,7 +23,8 @@
 				return;
 			}
 
-			if (fully.getBooleanSetting("kioskMode")) {
+			// ‏Fully מחזיר מחרוזת ("true"/"false"), ו-"false" הוא ערך אמת ב-JS
+			if (String(fully.getBooleanSetting("kioskMode")) === "true") {
 				history.back();   // כבר במצב קיוסק — חוזרים לדף הקודם
 				return;
 			}
