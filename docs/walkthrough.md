@@ -1,5 +1,16 @@
 # יומן פיתוח — ניהול קיוסק פולי (kiosk-admin)
 
+## 2026-12-23 15:42
+
+### לחצן "היכנס למצב קיוסק" לא הדליק קיוסק
+
+`fully.getBooleanSetting()` מחזיר מחרוזת ולא בוליאני. הערך `"false"` הוא אמת
+ב־JavaScript, ולכן `web/enable-kiosk-mode.html` הסיק שהקיוסק כבר פעיל וחזר
+אחורה בלי להפעיל אותו. ההשוואה היא כעת מול המחרוזת `"true"`.
+
+נבדק על CUBOT TAB KINGKONG 2 עם Fully EMM 1.61.3: לפני התיקון `kioskMode`
+נשאר `false`; אחריו `kioskMode` ו־`kioskLocked` עברו ל־`true`.
+
 ## 2026-11-14
 
 ### הקצאה בפועל (Redmi / HyperOS 15) — install ואריח קיוסק
